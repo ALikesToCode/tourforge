@@ -33,5 +33,5 @@ def plot_tour(
     ax.set_yticks([])
     ax.set_title(title or f"{instance.name}: length {instance.tour_length(t):,.0f}")
     fig.tight_layout()
-    fig.savefig(path)
+    fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
