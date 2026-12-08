@@ -128,7 +128,7 @@ Coordinates passed from Python can also use exact, unrounded Euclidean distances
 
 ## Tests
 
-`pytest` runs 70 tests in a few seconds once the kernels are compiled. The property tests
+`pytest` runs 71 tests in a few seconds once the kernels are compiled. The property tests
 (Hypothesis) check that:
 
 - every 2-opt and Or-opt move swaps exactly the intended edges and changes the tour length by
