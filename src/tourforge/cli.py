@@ -21,6 +21,11 @@ from tourforge.instance import (
 )
 
 
+def _fmt_length(length: float) -> str:
+    """Whole lengths with thousands separators, others to three decimals."""
+    return f"{length:,.0f}" if float(length).is_integer() else f"{length:,.3f}"
+
+
 def _cmd_solve(args: argparse.Namespace) -> int:
     from tourforge.solver import solve, warmup
 
@@ -30,7 +35,7 @@ def _cmd_solve(args: argparse.Namespace) -> int:
 
     def report(seconds: float, length: float) -> None:
         if not args.quiet:
-            print(f"{seconds:9.3f}s  {length:,.6g}", file=sys.stderr)
+            print(f"{seconds:9.3f}s  {_fmt_length(length)}", file=sys.stderr)
 
     res = solve(
         inst,
@@ -58,8 +63,8 @@ def _cmd_solve(args: argparse.Namespace) -> int:
         print(json.dumps(summary))
     else:
         print(
-            f"{inst.name}: length {res.length:,.6g} ({res.method}, {res.iterations:,} rounds, "
-            f"{res.seconds:.2f}s)"
+            f"{inst.name}: length {_fmt_length(res.length)} "
+            f"({res.method}, {res.iterations:,} rounds, {res.seconds:.2f}s)"
         )
     return 0
 

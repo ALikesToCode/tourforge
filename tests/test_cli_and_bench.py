@@ -40,6 +40,11 @@ def test_random_then_solve_writes_a_valid_tour(
     assert summary["tour"] == tour.tolist()
 
 
+def test_lengths_print_without_scientific_notation() -> None:
+    assert cli._fmt_length(14672600.0) == "14,672,600"
+    assert cli._fmt_length(12.3456) == "12.346"
+
+
 def test_errors_exit_with_status_2(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["solve", str(tmp_path / "missing.tsp")]) == 2
     assert "no such file" in capsys.readouterr().err
