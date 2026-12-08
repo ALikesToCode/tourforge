@@ -66,8 +66,8 @@ tourforge bench --set smoke --time 2 --seeds 2      # gap to the optimum on six 
 ```
 
 `solve` prints each improvement to stderr, then a summary line; `--json` prints the summary and
-the tour as JSON. `--iterations N` stops after N search rounds and, without a time limit,
-makes the run reproducible for a given `--seed`.
+the tour as JSON. `--iterations N` stops after N search rounds; when those rounds finish
+inside `--time`, the run is reproducible for a given `--seed`.
 
 Input files: TSPLIB `.tsp` (or `.tsp.gz`), JSON with `{"coords": [[x, y], ...]}` or
 `{"matrix": [[...]]}`, and CSV or text with one `x,y` pair per line.
