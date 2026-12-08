@@ -119,6 +119,7 @@ def test_fetch_and_solve_eil51(tmp_path: Path) -> None:
     assert inst.n == 51
     from tourforge import solve
 
-    res = solve(inst, time_limit=3.0, seed=0)
+    # A round count, not seconds: the first call also compiles the kernels.
+    res = solve(inst, time_limit=None, max_iterations=5000, seed=0)
     assert res.length == 426
     assert np.unique(res.tour).shape[0] == 51
