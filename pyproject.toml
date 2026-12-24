@@ -3,7 +3,7 @@ name = "tourforge"
 version = "0.1.0"
 description = "Fast travelling salesman heuristics in Python: iterated local search with 2-opt and Or-opt, Numba kernels, TSPLIB support and a reproducible benchmark."
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-MIT-NoAI-NC-1.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Abhyudaya Baiju Tharakan" }]
 requires-python = ">=3.11"
